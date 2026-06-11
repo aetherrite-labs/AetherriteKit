@@ -58,6 +58,26 @@ public enum BrandLogo: String, CaseIterable, Identifiable, Hashable, Sendable {
     }
 }
 
+public extension BrandLogo {
+    /// Best-effort match from a free-text provider or model name — e.g. `"GPT-4"` →
+    /// `.openai`, `"Claude 3.5 Sonnet"` → `.claude`. Returns `nil` when nothing matches,
+    /// so callers can fall back gracefully for providers without a bundled logo.
+    init?(providerName: String) {
+        let name = providerName.lowercased()
+        func mentions(_ needles: [String]) -> Bool { needles.contains { name.contains($0) } }
+
+        if mentions(["claude", "anthropic"]) {
+            self = .claude
+        } else if mentions(["openai", "gpt", "chatgpt", "o1", "o3"]) {
+            self = .openai
+        } else if mentions(["gemini", "google", "bard", "palm"]) {
+            self = .gemini
+        } else {
+            return nil
+        }
+    }
+}
+
 #if canImport(UIKit)
 import UIKit
 

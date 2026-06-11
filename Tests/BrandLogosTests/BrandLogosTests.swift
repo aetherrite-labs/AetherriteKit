@@ -36,4 +36,13 @@ final class BrandLogosTests: XCTestCase {
         XCTAssertEqual(BrandLogo.openai.displayName, "OpenAI")
         XCTAssertEqual(BrandLogo.gemini.displayName, "Gemini")
     }
+
+    func testProviderNameMatching() {
+        XCTAssertEqual(BrandLogo(providerName: "Claude"), .claude)
+        XCTAssertEqual(BrandLogo(providerName: "GPT-4"), .openai)
+        XCTAssertEqual(BrandLogo(providerName: "Gemini"), .gemini)
+        XCTAssertEqual(BrandLogo(providerName: "Claude 3.5 Sonnet"), .claude)
+        XCTAssertEqual(BrandLogo(providerName: "ChatGPT"), .openai)
+        XCTAssertNil(BrandLogo(providerName: "Mistral Large"))
+    }
 }
