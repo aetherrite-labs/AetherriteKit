@@ -12,6 +12,9 @@ let package = Package(
     products: [
         // Each shared module is its own product so apps depend only on what they need.
         .library(name: "BrandLogos", targets: ["BrandLogos"]),
+        // The Manawell usage contract (UsageSnapshot/ConnectionProfile) shared by the
+        // iOS app, its widgets, and the macOS agent. Dependency-free, pure Foundation.
+        .library(name: "ManawellCore", targets: ["ManawellCore"]),
     ],
     targets: [
         .target(
@@ -21,6 +24,13 @@ let package = Package(
         .testTarget(
             name: "BrandLogosTests",
             dependencies: ["BrandLogos"]
+        ),
+        .target(
+            name: "ManawellCore"
+        ),
+        .testTarget(
+            name: "ManawellCoreTests",
+            dependencies: ["ManawellCore"]
         ),
     ]
 )
